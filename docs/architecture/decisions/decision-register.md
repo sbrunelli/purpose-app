@@ -70,7 +70,7 @@ Status values: `Decided` · `Proposed` · `Assumption` · `Open` · `Future` ·
 | ID | Decision | Status | Rationale / source |
 |---|---|---|---|
 | D050 | React Native + Expo, TypeScript strict | Decided | v0.4 §14.1; Owner, 2026-12-31 |
-| D051 | Expo Router | Proposed | v0.4 §14.1 |
+| D051 | Expo Router | Decided | v0.4 §14.1; Owner, 2026-12-31 |
 | D052 | TanStack Query + Zustand | Rejected for the first MVP | Add only on real need — Owner, 2026-12-31, Q5 |
 | D053 | SQLite as the only local storage; no MMKV | Decided | Owner, 2026-12-31 — answers Q5 |
 | D054 | Supabase (Auth, Postgres, Edge Functions), Zurich region | Decided | Owner, 2026-12-31; region confirmed in Supabase docs — Q2 |
@@ -79,4 +79,5 @@ Status values: `Decided` · `Proposed` · `Assumption` · `Open` · `Future` ·
 | D057 | Reusable exercise engine | Open | Validate during MVP; extract after real exercises |
 | D058 | End-to-end encryption | Rejected for v1 | Would block server-side AI — v0.4 §15 |
 | D059 | Server-side field-level encryption of free text | Open | v0.4 §15 |
-| D060 | EAS, GitHub Actions, Jest/RNTL/Maestro, Sentry | Proposed | Finalise during setup |
+| D060 | GitHub Actions, Jest, React Native Testing Library | Decided | Owner, 2026-12-31 |
+| D061 | EAS, Maestro, Sentry | Proposed | Finalise during setup |

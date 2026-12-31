@@ -40,7 +40,7 @@ Screens -> Data functions -> SQLite
 |---|---|---|
 | Framework | Expo and React Native | One codebase for both phones |
 | Language | TypeScript, strict mode | Finds mistakes early. Also used on the server. |
-| Navigation | Expo Router `[PROPOSED]` | Comes with Expo. One file per screen. |
+| Navigation | Expo Router | Comes with Expo. One file per screen. |
 | Data checks | Zod `[PROPOSED]` | One way to check content, saved data and AI replies |
 | Screen state | React's own tools | Enough for one path |
 | Reminders | expo-notifications `[PROPOSED]` | Works on the phone, with no server |
@@ -211,11 +211,11 @@ reaches 6.6 to 1. Fix this in Figma before we build the timeline.
 
 | What | How |
 |---|---|
-| Rules (limits, status, "out of date") | Unit tests with Jest `[PROPOSED]` |
-| Screens | React Native Testing Library `[PROPOSED]` |
+| Rules (limits, status, "out of date") | Unit tests with Jest |
+| Screens | React Native Testing Library |
 | The full path, by hand and with AI | Maestro, on a device `[PROPOSED]` |
 | AI quality | A fixed set of invented stories, scored by a person |
-| Every change | GitHub Actions runs types, lint, tests and content checks `[PROPOSED]` |
+| Every change | GitHub Actions runs types, lint, tests and content checks |
 
 These always need a test: no AI call without permission, no user text in logs,
 the server limits, and no data loss after a forced close or an update.

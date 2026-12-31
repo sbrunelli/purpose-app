@@ -31,7 +31,7 @@ follows the privacy checklist in `tech-stack.md`, and the owner has seen it.
 
 ## A. A base to build on
 
-- [ ] **1. The app starts.** An empty app opens on iOS and Android. Automatic
+- [x] **1. The app starts.** An empty app opens on iOS and Android. Automatic
   checks run on every change.
 - [ ] **2. It looks like us.** Colours, fonts and spacing come from Figma. One
   sample screen shows a title, text and a button.

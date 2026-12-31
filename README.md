@@ -14,6 +14,25 @@ status tags and which document wins when two disagree.
 
 ---
 
+## Run the app
+
+First prepare your Mac: follow
+[task group 1 of the phase 1 plan](specs/2026-12-31-app-starts/plan.md#1-prepare-the-mac).
+Then run these commands from the top folder:
+
+- `npm install` downloads the packages.
+- `npm run ios` builds the app and opens it on the iPhone simulator.
+- `npm run android` builds the app and opens it on the Android emulator.
+- `npm start` starts the development server, which is enough after you change only TypeScript files.
+- `npm run check` checks the types and code style, and runs the tests.
+
+Build again after you change `app.json` or add a package with native code.
+
+To run the app on a real Android phone, turn on **USB debugging** in the
+developer options of the phone. Connect it with a USB cable, then run
+`npx expo run:android --device --variant release`. All the steps are in
+[validation.md](specs/2026-12-31-app-starts/validation.md#4-real-android-phone).
+
 ## Status tags
 
 | Tag | Meaning |
