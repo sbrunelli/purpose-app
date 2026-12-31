@@ -37,13 +37,15 @@ When documents disagree, the higher one wins, and the conflict must be reported:
 
 1. Explicit answers from the product owner in the current session.
 2. `docs/architecture/decisions/decision-register.md` (and accepted ADRs).
-3. Product principles and MVP scope (`README.md`, `docs/product/mvp-scope.md`).
-4. Cross-cutting requirements (`docs/product/requirements.md`,
+3. The constitution: `specs/mission.md`, `specs/tech-stack.md`,
+   `specs/roadmap.md`.
+4. Product principles and MVP scope (`README.md`, `docs/product/mvp-scope.md`).
+5. Cross-cutting requirements (`docs/product/requirements.md`,
    `docs/compliance/privacy-security.md`).
-5. Feature-level specifications (`docs/product/screens.md`,
+6. Feature-level specifications (`docs/product/screens.md`,
    `docs/product/exercises/*`).
-6. `docs/architecture/proposed-architecture.md` — technical starting hypotheses only.
-7. `docs/source/requirements-v0.4.pdf` — historical reference.
+7. `docs/architecture/proposed-architecture.md` — technical starting hypotheses only.
+8. `docs/source/requirements-v0.4.pdf` — historical reference.
 
 ## Rules
 
@@ -64,31 +66,30 @@ When documents disagree, the higher one wins, and the conflict must be reported:
 - Never let privacy, consent or data-loss rules be weakened for convenience.
   They are product principles, not features.
 
-## Bootstrap workflow (constitution phase)
+## Constitution
 
-The constitution files `vision.md`, `tech-stack.md` and `roadmap.md` do not
-exist yet. They are to be generated in stages, not in one shot:
+The constitution lives in `specs/`. Read all three files before any work:
 
-1. **Analyse.** Read everything. List product requirements, architectural
-   constraints, confirmed decisions, assumptions, open questions,
-   contradictions and premature implementation decisions. Do not write the
-   constitution yet.
-2. **Resolve.** Present the unresolved questions that materially affect the
-   constitution (start with the "critical" list in `docs/open-questions.md`).
-   Wait for the owner's answers.
-3. **vision.md** — product constitution: vision, audience, value proposition,
-   principles, core journey, MVP scope and boundaries, UX principles, privacy
-   and ownership principles, definition of product success.
-4. **tech-stack.md** — engineering constitution: technology choices *with
-   rationale*, architecture, frontend/backend responsibilities, persistence
-   and sync, AI integration principles, security and privacy architecture,
-   code quality, testing strategy, conventions. Challenge unnecessary
-   abstractions.
-5. **roadmap.md** — delivery sequence: MVP objectives, phases, dependencies,
-   technical foundations, feature order, future releases, explicit exclusions,
-   milestones and completion criteria. A sequence, not a task list.
-6. **Consistency review.** Check that the three files agree with each other
-   and with this repository, and that no assumption has silently become a
-   decision.
+- `specs/mission.md`: why we build the app, who it is for, MVP scope, promises.
+- `specs/tech-stack.md`: what we build with, and the privacy and quality rules.
+- `specs/roadmap.md`: very small phases, in build order.
 
-Copy-paste prompts for each stage are in `docs/bootstrap-prompts.md`.
+`mission.md` replaces the `vision.md` named in older docs. The staged prompts in
+`docs/bootstrap-prompts.md` are history; do not run them again.
+
+Words: the journey has 3 **steps**, a step holds **paths**, a path holds
+**exercises**. In older docs, "step" means what we now call a path.
+
+Older docs may still show replaced values (for example 3 events and 5 values).
+The decision register and `specs/` win. Known differences between Figma and the
+docs are in section E of `docs/open-questions.md`.
+
+## Workflow
+
+1. Take the next open phase from `specs/roadmap.md`.
+2. Check its "Needs" list. Ask the owner for anything that is missing.
+3. Write a short spec for the phase in `specs/` before writing code.
+4. Build only that phase, with tests.
+5. When the owner has seen it working, tick it off in the roadmap.
+
+Write specs in plain English, with short and simple sentences.

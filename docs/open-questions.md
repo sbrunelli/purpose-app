@@ -9,6 +9,27 @@ relevant document, and update `architecture/decisions/decision-register.md`.
 
 ---
 
+## Answers from the owner (2026-12-31)
+
+These answers win over the older text below and in the feature specs. The
+constitution in `specs/` already uses them.
+
+| ID | Answer |
+|---|---|
+| Q1 | 18+ for launch. |
+| Q2 | User content, accounts, backups and server functions in Zurich. Logs without user text may be in the EU. AI runs abroad, after consent. |
+| Q4 | Phone data stays out of iCloud and Google backups. If the phone is lost, the data is lost. |
+| Q5 | SQLite only. No MMKV, Zustand or TanStack Query in the first MVP. |
+| Q15 | PDF summary is not in the first MVP. |
+| Q21 | My Purposeful Life. |
+| Q25 | The Figma design system is the visual direction. |
+
+V1 is checked: Supabase lists Zurich (`eu-central-2`) for projects and for Edge
+Functions. Functions run near the user unless each call asks for a region.
+Supabase logs are stored in the EU.
+
+---
+
 ## A. Critical — resolve before generating the constitution
 
 | ID | Question | Why it matters | Where it shows up |
@@ -65,3 +86,22 @@ relevant document, and update `architecture/decisions/decision-register.md`.
 | V6 | Swiss crisis resources (143, 147, 144, 112) and per-country equivalents for other launch markets. |
 | V7 | The Carl Jung quote and its attribution on the completion screen. |
 | V8 | Apple requirement for in-app account deletion and data export. |
+
+## E. Figma and docs disagree
+
+Found on 2026-12-31. Resolve each one in the phase that builds the screen.
+
+| ID | Issue | Phase in `specs/roadmap.md` |
+|---|---|---|
+| F1 | Life stage ages differ: docs say Infancy 0–1, Figma says 0–3 and 0–5. The docs are used until this is fixed. | 8 |
+| F2 | White text on the mid-green timeline card fails WCAG AA (2.4:1). | 8 |
+| F3 | The tip says "at least five" experiences. The completion rule assumes 3 (Q9). | 11, 12 |
+| F4 | Patterns: docs have three groups, Figma has one list. | 17 |
+| F5 | Figma shows a Learn tab. The docs hide it (D006). The docs are used. | 6 |
+| F6 | The success screen says "STEP 1 COMPLETED" after one path. Step 1 now holds two paths (D015). | 30 |
+| F7 | The welcome text mentions "your community". There is no community in the MVP. | 4; again before public launch |
+| F8 | The welcome screens have no name field. The docs have an optional one. The first MVP does not ask for a name. | 4 |
+| F9 | Titles differ: "Design a meaningful life" / "Meaningful life" vs "A path to purposeful, whole life" (D001). | 4, 6 |
+| F10 | Typos in Figma: "red threat", "Frienship", "complete all tree", "Trough", "Congratulation"; "Authenticity" appears twice. | When each screen is built |
+| F11 | "Step 3: Generate impact at scale" needs one more path. | After the first MVP |
+| F12 | Photos and statements of real people need rights and a source, best before testers see them. | 25 |
