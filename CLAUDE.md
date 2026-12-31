@@ -86,10 +86,35 @@ docs are in section E of `docs/open-questions.md`.
 
 ## Workflow
 
-1. Take the next open phase from `specs/roadmap.md`.
-2. Check its "Needs" list. Ask the owner for anything that is missing.
-3. Write a short spec for the phase in `specs/` before writing code.
-4. Build only that phase, with tests.
-5. When the owner has seen it working, tick it off in the roadmap.
+One roadmap phase = one branch = one pull request (PR).
+
+Remotes: `origin` is the original repo (`sbrunelli/purpose-app`), which we only
+read. `fork` is the owner's GitHub (`martaandreoni-design/purpose-app`), which
+we push to.
+
+1. **Sync and branch.** Update `main` with `git pull --ff-only origin main`.
+   Create a new branch for the phase, for example `phase-01-app-starts`.
+2. **Prepare.** Take the next open phase from `specs/roadmap.md`. Check its
+   "Needs" list. Ask the owner for anything that is missing.
+3. **Spec.** Write a short spec for the phase in `specs/` before writing code.
+   When the owner is happy with it, commit and push to `fork`.
+4. **Code.** Build only that phase, with tests, on the same branch. Commit and
+   push to `fork` each time the owner is happy. Several commits are fine.
+5. **Check.** All tests pass and the owner has seen it working. Then tick the
+   phase off in the roadmap and commit.
+6. **Update.** Merge any new changes from `origin/main` into the branch. Run
+   the tests again.
+7. **PR.** When the owner says so, open a PR from the `fork` branch to `main`
+   on `sbrunelli/purpose-app`.
+8. **After the merge.** Pull `origin/main` into the local `main`, push `main` to
+   `fork`, and delete the branch locally and on `fork`.
+
+Git rules:
+
+- Never commit on `main`. It is only a copy of `origin/main`.
+- Commit only when the owner says they are happy.
+- Open a PR only when the owner says so.
+- Never reuse a branch after its PR is merged. Start a new one.
+- If `git pull --ff-only` fails, stop and tell the owner. Do not force anything.
 
 Write specs in plain English, with short and simple sentences.
